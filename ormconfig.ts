@@ -10,8 +10,12 @@ export default new DataSource({
   username: process.env.DB_USERNAME || 'postgres',
   password: process.env.DB_PASSWORD || '123456',
   database: process.env.DB_DATABASE || 'demo_ai',
-  entities: ['src/**/*.entity.ts'],
-  migrations: ['src/database/migration/*.ts'],
+  entities: [__dirname + '/src/**/*.entity.{js,ts}'],
+  migrations: [__dirname + '/src/database/migration/*.{js,ts}'],
   synchronize: false,
   logging: process.env.NODE_ENV === 'development',
+  // Additional connection options for better compatibility
+  extra: {
+    trustServerCertificate: true,
+  },
 });
