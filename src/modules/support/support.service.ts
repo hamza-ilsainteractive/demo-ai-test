@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { SupportTicket } from './entities/support-ticket.entity';
@@ -8,7 +8,7 @@ import { CreateSupportTicketDto, UpdateSupportTicketDto } from './dto/support-ti
 export class SupportService {
   constructor(
     @InjectRepository(SupportTicket)
-    private supportTicketRepository: Repository<SupportTicket>,
+    private supportTicketRepository: Repository<SupportTicket>
   ) {}
 
   async createTicket(createTicketDto: CreateSupportTicketDto): Promise<SupportTicket> {
@@ -26,7 +26,11 @@ export class SupportService {
   }
 
   async findTicketById(id: number): Promise<SupportTicket> {
-    return await this.supportTicketRepository.findOne({ where: { id } });
+    const ticket = await this.supportTicketRepository.findOne({ where: { id } });
+    if (!ticket) {
+      throw new NotFoundException('Support ticket not found');
+    }
+    return ticket;
   }
 
   async updateTicket(id: number, updateTicketDto: UpdateSupportTicketDto): Promise<SupportTicket> {
@@ -35,7 +39,10 @@ export class SupportService {
   }
 
   async deleteTicket(id: number): Promise<void> {
-    await this.supportTicketRepository.delete(id);
+    const result = await this.supportTicketRepository.delete(id);
+    if (result.affected === 0) {
+      throw new NotFoundException('Support ticket not found');
+    }
   }
 
   async getTicketsByStatus(status: string): Promise<SupportTicket[]> {

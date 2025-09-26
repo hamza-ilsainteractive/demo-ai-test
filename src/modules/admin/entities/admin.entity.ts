@@ -8,20 +8,20 @@ export class Admin {
   @PrimaryGeneratedColumn()
   id: number;
 
-  @ApiProperty({ 
-    description: 'Admin email address', 
+  @ApiProperty({
+    description: 'Admin email address',
     example: 'admin@bagim.az',
-    maxLength: 255
+    maxLength: 255,
   })
   @Column({ unique: true, length: 255 })
   @IsEmail({}, { message: 'Please provide a valid email address' })
   @Length(5, 255, { message: 'Email must be between 5 and 255 characters' })
   email: string;
 
-  @ApiProperty({ 
-    description: 'Admin password (hashed)', 
+  @ApiProperty({
+    description: 'Admin password (hashed)',
     example: '$2b$10$...',
-    maxLength: 255
+    maxLength: 255,
   })
   @Column({ length: 255 })
   @IsString({ message: 'Password must be a string' })
@@ -29,59 +29,61 @@ export class Admin {
   @MaxLength(255, { message: 'Password cannot exceed 255 characters' })
   password: string;
 
-  @ApiProperty({ 
-    description: 'Admin first name', 
+  @ApiProperty({
+    description: 'Admin first name',
     example: 'John',
-    maxLength: 100
+    maxLength: 100,
   })
   @Column({ length: 100 })
   @IsString({ message: 'First name must be a string' })
-  @Length(2, 100, { message: 'First name must be between 2 and 100 characters' })
+  @Length(2, 100, {
+    message: 'First name must be between 2 and 100 characters',
+  })
   firstName: string;
 
-  @ApiProperty({ 
-    description: 'Admin last name', 
+  @ApiProperty({
+    description: 'Admin last name',
     example: 'Doe',
-    maxLength: 100
+    maxLength: 100,
   })
   @Column({ length: 100 })
   @IsString({ message: 'Last name must be a string' })
   @Length(2, 100, { message: 'Last name must be between 2 and 100 characters' })
   lastName: string;
 
-  @ApiProperty({ 
-    description: 'Admin account status', 
+  @ApiProperty({
+    description: 'Admin account status',
     example: true,
-    default: true
+    default: true,
   })
   @Column({ default: true })
   @IsBoolean({ message: 'isActive must be a boolean value' })
   isActive: boolean;
 
-  @ApiProperty({ 
-    description: 'Super admin privileges', 
+  @ApiProperty({
+    description: 'Super admin privileges',
     example: false,
-    default: false
+    default: false,
   })
   @Column({ default: false })
   @IsBoolean({ message: 'isSuperAdmin must be a boolean value' })
   isSuperAdmin: boolean;
 
-  @ApiProperty({ 
-    description: 'Last login timestamp', 
+  @ApiProperty({
+    description: 'Last login timestamp',
     example: '2024-01-15T10:30:00Z',
-    nullable: true
+    nullable: true,
   })
   @Column({ nullable: true })
   @IsOptional()
   @IsDate({ message: 'lastLoginAt must be a valid date' })
   lastLoginAt: Date;
 
-  @ApiProperty({ 
-    description: 'Remember me token', 
+  @ApiProperty({
+    description: 'Remember me token',
     example: 'abc123def456ghi789',
     nullable: true,
-    maxLength: 255
+    maxLength: 255,
   })
   @Column({ nullable: true, length: 255 })
   @IsOptional()
@@ -89,39 +91,41 @@ export class Admin {
   @MaxLength(255, { message: 'Remember token cannot exceed 255 characters' })
   rememberToken: string;
 
-  @ApiProperty({ 
-    description: 'Password reset token', 
+  @ApiProperty({
+    description: 'Password reset token',
     example: 'reset123token456',
     nullable: true,
-    maxLength: 255
+    maxLength: 255,
   })
   @Column({ nullable: true, length: 255 })
   @IsOptional()
   @IsString({ message: 'Password reset token must be a string' })
-  @MaxLength(255, { message: 'Password reset token cannot exceed 255 characters' })
+  @MaxLength(255, {
+    message: 'Password reset token cannot exceed 255 characters',
+  })
   passwordResetToken: string;
 
-  @ApiProperty({ 
-    description: 'Password reset token expiration', 
+  @ApiProperty({
+    description: 'Password reset token expiration',
     example: '2024-01-16T10:30:00Z',
-    nullable: true
+    nullable: true,
   })
   @Column({ nullable: true })
   @IsOptional()
   @IsDate({ message: 'Password reset expiration must be a valid date' })
   passwordResetExpires: Date;
 
-  @ApiProperty({ 
-    description: 'Account creation timestamp', 
-    example: '2024-01-01T00:00:00Z'
+  @ApiProperty({
+    description: 'Account creation timestamp',
+    example: '2024-01-01T00:00:00Z',
   })
   @CreateDateColumn()
   @IsDate({ message: 'Created at must be a valid date' })
   createdAt: Date;
 
-  @ApiProperty({ 
-    description: 'Last update timestamp', 
-    example: '2024-01-15T10:30:00Z'
+  @ApiProperty({
+    description: 'Last update timestamp',
+    example: '2024-01-15T10:30:00Z',
   })
   @UpdateDateColumn()
   @IsDate({ message: 'Updated at must be a valid date' })
