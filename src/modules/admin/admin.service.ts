@@ -12,12 +12,12 @@ import * as crypto from 'crypto';
 export class AdminService {
   constructor(
     @InjectRepository(Admin)
-    private adminRepository: Repository<Admin>,
+    private adminRepository: Repository<Admin>
   ) {}
 
   async validateAdmin(email: string, password: string): Promise<Admin> {
     const admin = await this.adminRepository.findOne({ where: { email } });
-    
+
     if (!admin) {
       throw new UnauthorizedException('Email not registered');
     }
@@ -37,20 +37,20 @@ export class AdminService {
   async login(loginDto: AdminLoginDto): Promise<LoginResponseDto> {
     try {
       const admin = await this.validateAdmin(loginDto.email, loginDto.password);
-      
+
       // Update last login
       admin.lastLoginAt = new Date();
-      
+
       // Handle remember me functionality
       if (loginDto.rememberMe) {
         admin.rememberToken = crypto.randomBytes(32).toString('hex');
       }
-      
+
       await this.adminRepository.save(admin);
 
       // Generate JWT token (simplified - in real app use proper JWT)
       const accessToken = this.generateAccessToken(admin);
-      
+
       const adminResponse: AdminResponseDto = {
         id: admin.id,
         email: admin.email,
@@ -77,8 +77,10 @@ export class AdminService {
   }
 
   async requestPasswordReset(resetDto: PasswordResetRequestDto): Promise<{ message: string }> {
-    const admin = await this.adminRepository.findOne({ where: { email: resetDto.email } });
-    
+    const admin = await this.adminRepository.findOne({
+      where: { email: resetDto.email },
+    });
+
     if (!admin) {
       throw new NotFoundException('Email not registered');
     }
@@ -111,11 +113,11 @@ export class AdminService {
 
     // Hash new password
     const hashedPassword = await bcrypt.hash(resetDto.newPassword, 10);
-    
+
     admin.password = hashedPassword;
     admin.passwordResetToken = null;
     admin.passwordResetExpires = null;
-    
+
     await this.adminRepository.save(admin);
 
     return { message: 'Password reset successfully' };
