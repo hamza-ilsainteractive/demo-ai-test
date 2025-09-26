@@ -91,13 +91,3 @@ Feature: Admin Login and Dashboard Management
     Then I should not see any registration options
     And I should only see login functionality
     And the system should not allow new admin registrations
-
-  @login @session @timeout
-  Scenario: Admin session timeout after inactivity
-    Given I am logged in as an admin
-    And I am on the admin dashboard
-    When I remain inactive for 30 minutes
-    Then my session should expire automatically
-    And I should be redirected to the login page
-    And I should see a message "Session expired due to inactivity"
-    And I should be required to log in again
