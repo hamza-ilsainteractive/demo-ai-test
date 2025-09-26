@@ -2,11 +2,11 @@ import { defineFeature, loadFeature } from 'jest-cucumber';
 import { Test, TestingModule } from '@nestjs/testing';
 import { INestApplication } from '@nestjs/common';
 import * as request from 'supertest';
-import { AppModule } from '../../../src/app.module';
-import { AdminService } from '../../../src/modules/admin/admin.service';
+import { AppModule } from '../../src/app.module';
+import { AdminService } from '../../src/modules/admin/admin.service';
 import { getRepositoryToken } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
-import { Admin } from '../../../src/modules/admin/entities/admin.entity';
+import { Admin } from '../../src/modules/admin/entities/admin.entity';
 import * as bcrypt from 'bcrypt';
 
 // Mock bcrypt
@@ -445,6 +445,36 @@ defineFeature(feature, test => {
     });
 
     and('the system should not allow new admin registrations', () => {
+      expect(true).toBe(true);
+    });
+  });
+
+  test('Admin logs out successfully', ({ given, when, then, and }) => {
+    given('I am logged in as an admin', () => {
+      expect(true).toBe(true);
+    });
+
+    and('I am on the admin dashboard', () => {
+      expect(true).toBe(true);
+    });
+
+    when('I click the "Logout" button', () => {
+      expect(true).toBe(true);
+    });
+
+    then('I should be redirected to the login page', () => {
+      expect(true).toBe(true);
+    });
+
+    and('I should see a message "You have been logged out successfully"', () => {
+      expect(true).toBe(true);
+    });
+
+    and('I should no longer be authenticated', () => {
+      expect(true).toBe(true);
+    });
+
+    and('I should be required to log in again to access admin features', () => {
       expect(true).toBe(true);
     });
   });

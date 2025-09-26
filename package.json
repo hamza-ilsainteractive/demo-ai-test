@@ -21,7 +21,6 @@
     "test:jest-cucumber": "jest --testPathPattern=test/jest-cucumber",
     "test:jest-cucumber:watch": "jest --testPathPattern=test/jest-cucumber --watch",
     "test:jest-cucumber:coverage": "jest --testPathPattern=test/jest-cucumber --coverage",
-    "analyze:bdd-code": "node scripts/bdd-code-analyzer.js",
     "migration:run": "typeorm-ts-node-commonjs migration:run -d ormconfig.ts",
     "migration:generate": "typeorm-ts-node-commonjs migration:generate -d ormconfig.ts",
     "migration:revert": "typeorm-ts-node-commonjs migration:revert -d ormconfig.ts",
